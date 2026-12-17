@@ -7,7 +7,7 @@ export default function DatenschutzPage() {
       <p>
         Verantwortlich für die Datenverarbeitung in dieser Anwendung ist:
         <br />
-        Tom Daniel Schönknecht, Missionsstr. 1b, 42285 Wuppertal,
+        Tom Daniel Schönknecht (Anschrift im Impressum),
         <br />
         E-Mail: tom.schoenknecht@googlemail.com.
       </p>
