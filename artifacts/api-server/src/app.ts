@@ -150,6 +150,18 @@ app.get("/info/:slug", (req, res) => {
   res.send(patched);
 });
 
+// Rechtstexte bleiben erreichbar, sollen aber nicht in Suchmaschinen stehen.
+app.get(["/impressum", "/datenschutz"], (_req, res) => {
+  const html = fs.readFileSync(path.join(frontendDist, "index.html"), "utf-8");
+  res.setHeader("X-Robots-Tag", "noindex, follow");
+  res.send(
+    html.replace(
+      /<meta name="robots"[^>]*>/,
+      `<meta name="robots" content="noindex, follow" />`,
+    ),
+  );
+});
+
 app.use((_req, res) => {
   res.sendFile(path.join(frontendDist, "index.html"));
 });
